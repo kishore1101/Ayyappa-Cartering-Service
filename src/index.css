@@ -1,0 +1,51 @@
+@import url('https://fonts.googleapis.com/css2?family=Noto+Serif:wght@400;700&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-headline: "Noto Serif", serif;
+  --font-body: "Plus Jakarta Sans", sans-serif;
+  --font-label: "Plus Jakarta Sans", sans-serif;
+
+  --color-primary: #49000a;
+  --color-primary-container: #6b0f1a;
+  --color-on-primary: #ffffff;
+  --color-secondary: #735c00;
+  --color-secondary-container: #fed65b;
+  --color-on-secondary-container: #745c00;
+  --color-tertiary: #002609;
+  
+  --color-surface: #fdf9f4;
+  --color-surface-container-low: #f8f3ee;
+  --color-surface-container: #f2ede8;
+  --color-surface-container-highest: #e6e2dd;
+  --color-on-surface: #1d1b19;
+  --color-on-surface-variant: #564241;
+  --color-surface-variant: #e2eae2;
+  --color-outline-variant: #ddc0bf;
+}
+
+@layer base {
+  body {
+    @apply font-body bg-surface text-on-surface;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-headline;
+  }
+}
+
+.glassmorphism {
+  @apply backdrop-blur-[20px] bg-surface-variant/60 border border-secondary/15;
+}
+
+/* Base styling overrides according to design doc */
+.no-border-sections section {
+  border: none !important;
+}
+
+.hero-gradient {
+  background: linear-gradient(to bottom, rgba(20, 0, 0, 0.4), rgba(20, 0, 0, 0.2)), url('https://lh3.googleusercontent.com/aida-public/AB6AXuA8Oe41kFaGwS10r8Ylx5jj3TnAiOQEEp8rIDBNTHnK7W_b9lpEVCAfNO5nDAp0Xc2SaiA4T2A2aDKrtYPXTDYDD-a9NA5E2v8pdTZoxx0DBf9MZfrqdkObx2y2q8SchGIcv62hpaZvh1KiVuSBBnuTXzWKMl2VjrOSevnI4s6c9S3GknQ_P-mHw9fsGbnpQp2urK6e1ph-1yHBmGP-IRmKdjf39fMPKI6tr_2OwHdkTPMyZhUi0ZiQ8q2l0Xv6GRTmcmvilioRCgi2');
+  background-size: cover;
+  background-position: center;
+}
